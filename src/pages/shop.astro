@@ -1,0 +1,28 @@
+---
+import { products } from '../data/products';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#f7f2ea" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+		<title>Shop all | Lint</title>
+	</head>
+	<body>
+		<SiteHeader />
+		<main class="collection-page">
+			<div class="collection-heading"><p>THE LINT EDIT</p><h1>Shop all</h1><span>Easy pieces, thoughtful details, your own way.</span></div>
+			<div class="collection-grid">{products.map((product) => <article class="collection-card" data-card-product>
+				<div class="collection-media"><a href={`/products/${product.slug}/`} aria-label={`View ${product.name}`}><img src={product.images[0]} alt={product.name} loading="lazy" /></a><button class="collection-heart" data-wishlist-toggle data-slug={product.slug} data-name={product.name} data-price={product.price} data-price-value={product.priceValue} aria-label={`Add ${product.name} to wishlist`} aria-pressed="false" type="button">♡</button>{product.tag && <span class="collection-tag">{product.tag}</span>}</div>
+				<div class="collection-copy"><div><h2><a href={`/products/${product.slug}/`}>{product.name}</a></h2><p>{product.price}</p></div><div class="collection-order"><label>SIZE<select data-size aria-label={`Choose size for ${product.name}`}><option value="">Choose</option>{['XS','S','M','L','XL'].map((size) => <option>{size}</option>)}</select></label><button data-add-to-bag data-slug={product.slug} data-name={product.name} data-price={product.price} data-price-value={product.priceValue} type="button">Add to bag +</button></div></div>
+			</article>)}</div>
+		</main>
+		<footer class="collection-footer"><a href="/">L<span>✦</span>int</a><a href="/wishlist/">Wishlist</a></footer>
+	</body>
+</html>
+<style is:global>
+	*{box-sizing:border-box}body{margin:0;background:#f7f2ea;color:#292322;font-family:'Plus Jakarta Sans',Arial,sans-serif}.collection-page{max-width:1500px;margin:auto;padding:48px 5.2% 100px}.collection-heading{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}.collection-heading p{color:#b21312;font-size:9px;font-weight:800;letter-spacing:.17em}.collection-heading h1{font:500 clamp(36px,5vw,62px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.05em;margin:0}.collection-heading>span{margin-left:auto;color:#81766e;font-size:11px}.collection-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.collection-card{min-width:0}.collection-media{position:relative;overflow:hidden;aspect-ratio:4/4.2;max-height:min(64svh,650px);border-radius:14px;background:#e8d8c7}.collection-media>a,.collection-media img{display:block;width:100%;height:100%}.collection-media img{object-fit:cover;object-position:center;transition:transform .6s}.collection-card:hover .collection-media img{transform:scale(1.035)}.collection-heart{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#f7f2eae8;color:#292322;font:24px Georgia;cursor:pointer}.collection-heart.liked{color:#b21312}.collection-tag{position:absolute;left:12px;top:12px;padding:7px 10px;border-radius:18px;background:#f7f2eae8;color:#b21312;font-size:7px;font-weight:800;letter-spacing:.1em}.collection-copy{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 3px}.collection-copy h2{font-size:12px;margin:0 0 5px}.collection-copy p{font-size:11px;font-weight:600;margin:0}.collection-order{display:flex;align-items:center;gap:12px}.collection-order label{display:flex;align-items:center;gap:5px;color:#81766e;font-size:7px;font-weight:700;letter-spacing:.1em}.collection-order select{height:29px;border:1px solid #ddc9b8;border-radius:15px;background:transparent;color:#292322;font-size:9px;padding:0 8px}.collection-order button{height:32px;padding:0 13px;border:0;border-radius:20px;background:#b21312;color:#fff;font-size:9px;font-weight:700;cursor:pointer}.collection-footer{display:flex;justify-content:space-between;padding:26px 5.2%;background:#292322;color:#f7f2ea}.collection-footer>a:first-child{font:600 35px 'Playfair Display',Georgia,serif;letter-spacing:-.08em}.collection-footer>a:first-child span{font-size:17px}.collection-footer>a:last-child{align-self:center;font-size:10px}
+	@media(max-width:760px){.collection-page{padding:35px 18px 65px}.collection-heading{display:block;margin-bottom:20px}.collection-heading p{margin-bottom:12px}.collection-heading>span{display:block;margin:9px 0 0}.collection-grid{gap:20px 10px}.collection-media{aspect-ratio:1/1.28;max-height:none;border-radius:12px}.collection-heart{width:31px;height:31px;right:7px;top:7px;font-size:21px}.collection-copy{display:block;padding:9px 2px}.collection-copy h2,.collection-copy p{font-size:9px}.collection-order{justify-content:space-between;margin-top:8px;gap:5px}.collection-order select{height:25px;max-width:64px;font-size:8px}.collection-order button{height:28px;padding:0 9px;font-size:8px}}
+</style>

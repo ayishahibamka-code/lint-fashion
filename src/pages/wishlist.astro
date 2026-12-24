@@ -1,0 +1,36 @@
+---
+import { products } from '../data/products';
+import SiteHeader from '../components/SiteHeader.astro';
+---
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="UTF-8" /><meta name="viewport" content="width=device-width, initial-scale=1" /><meta name="theme-color" content="#f7f2ea" />
+		<link rel="preconnect" href="https://fonts.googleapis.com" /><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+		<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap" rel="stylesheet" />
+		<title>Your wishlist | Lint</title>
+	</head>
+	<body>
+		<SiteHeader />
+		<main class="wishlist-page">
+			<div class="wishlist-heading"><p>YOUR SAVED PIECES</p><h1>Wishlist</h1><span>Keep the pieces you love close.</span></div>
+			<p class="wishlist-empty" data-wishlist-empty hidden>Your wishlist is waiting for a favourite. <a href="/shop/">Explore the collection ↗</a></p>
+			<div class="wishlist-grid">{products.map((product) => <article class="wishlist-card" data-wishlist-card={product.slug} data-card-product hidden>
+				<div class="wishlist-media"><a href={`/products/${product.slug}/`} aria-label={`View ${product.name}`}><img src={product.images[0]} alt={product.name} loading="lazy" /></a><button class="wishlist-heart" data-wishlist-toggle data-slug={product.slug} data-name={product.name} data-price={product.price} data-price-value={product.priceValue} aria-label={`Remove ${product.name} from wishlist`} aria-pressed="true" type="button">♥</button></div>
+				<div class="wishlist-copy"><div><h2><a href={`/products/${product.slug}/`}>{product.name}</a></h2><p>{product.price}</p></div><div class="wishlist-order"><label>SIZE<select data-size aria-label={`Choose size for ${product.name}`}><option value="">Choose</option>{['XS','S','M','L','XL'].map((size) => <option>{size}</option>)}</select></label><button data-add-to-bag data-slug={product.slug} data-name={product.name} data-price={product.price} data-price-value={product.priceValue} type="button">Add to bag +</button></div></div>
+			</article>)}</div>
+		</main>
+		<footer class="wishlist-footer"><a href="/">L<span>✦</span>int</a><a href="/shop/">Shop all</a></footer>
+		<script>
+			const wishlistCards = [...document.querySelectorAll('[data-wishlist-card]')];
+			const renderWishlist = () => { let saved = []; try { saved = JSON.parse(localStorage.getItem('lint-wishlist-v1') || '[]'); } catch {} const slugs = new Set(saved.map((item) => item.slug)); wishlistCards.forEach((card) => { card.hidden = !slugs.has(card.dataset.wishlistCard); }); document.querySelector('[data-wishlist-empty]').hidden = slugs.size > 0; };
+			renderWishlist();
+			document.addEventListener('click', (event) => { if (event.target.closest('[data-wishlist-toggle]')) window.setTimeout(renderWishlist, 0); });
+			window.addEventListener('pageshow', renderWishlist);
+		</script>
+	</body>
+</html>
+<style is:global>
+	*{box-sizing:border-box}body{margin:0;background:#f7f2ea;color:#292322;font-family:'Plus Jakarta Sans',Arial,sans-serif}.wishlist-page{max-width:1500px;min-height:calc(100svh - 121px);margin:auto;padding:48px 5.2% 100px}.wishlist-heading{display:flex;align-items:baseline;gap:16px;margin-bottom:30px}.wishlist-heading>p{color:#b21312;font-size:9px;font-weight:800;letter-spacing:.17em}.wishlist-heading h1{font:500 clamp(36px,5vw,62px)/1 'Playfair Display',Georgia,serif;letter-spacing:-.05em;margin:0}.wishlist-heading>span{margin-left:auto;color:#81766e;font-size:11px}.wishlist-empty{margin:70px auto;text-align:center;color:#81766e;font:italic 19px 'Playfair Display',Georgia,serif}.wishlist-empty a{display:block;margin-top:16px;color:#b21312;font:700 11px 'Plus Jakarta Sans',Arial,sans-serif}.wishlist-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:28px 22px}.wishlist-card[hidden]{display:none}.wishlist-media{position:relative;overflow:hidden;aspect-ratio:4/4.2;max-height:min(64svh,650px);border-radius:14px;background:#e8d8c7}.wishlist-media>a,.wishlist-media img{display:block;width:100%;height:100%}.wishlist-media img{object-fit:cover;object-position:center;transition:transform .6s}.wishlist-card:hover .wishlist-media img{transform:scale(1.035)}.wishlist-heart{position:absolute;right:12px;top:12px;width:38px;height:38px;border:0;border-radius:50%;background:#f7f2eae8;color:#b21312;font:24px Georgia;cursor:pointer}.wishlist-copy{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;padding:12px 3px}.wishlist-copy h2{font-size:12px;margin:0 0 5px}.wishlist-copy p{font-size:11px;font-weight:600;margin:0}.wishlist-order{display:flex;align-items:center;gap:12px}.wishlist-order label{display:flex;align-items:center;gap:5px;color:#81766e;font-size:7px;font-weight:700;letter-spacing:.1em}.wishlist-order select{height:29px;border:1px solid #ddc9b8;border-radius:15px;background:transparent;color:#292322;font-size:9px;padding:0 8px}.wishlist-order button{height:32px;padding:0 13px;border:0;border-radius:20px;background:#b21312;color:#fff;font-size:9px;font-weight:700;cursor:pointer}.wishlist-footer{display:flex;justify-content:space-between;padding:26px 5.2%;background:#292322;color:#f7f2ea}.wishlist-footer>a:first-child{font:600 35px 'Playfair Display',Georgia,serif;letter-spacing:-.08em}.wishlist-footer>a:first-child span{font-size:17px}.wishlist-footer>a:last-child{align-self:center;font-size:10px}
+	@media(max-width:760px){.wishlist-page{padding:35px 18px 65px}.wishlist-heading{display:block;margin-bottom:20px}.wishlist-heading>p{margin-bottom:12px}.wishlist-heading>span{display:block;margin:9px 0 0}.wishlist-grid{gap:20px 10px}.wishlist-media{aspect-ratio:1/1.28;max-height:none;border-radius:12px}.wishlist-heart{width:31px;height:31px;right:7px;top:7px;font-size:21px}.wishlist-copy{display:block;padding:9px 2px}.wishlist-copy h2,.wishlist-copy p{font-size:9px}.wishlist-order{justify-content:space-between;margin-top:8px;gap:5px}.wishlist-order select{height:25px;max-width:64px;font-size:8px}.wishlist-order button{height:28px;padding:0 9px;font-size:8px}}
+</style>

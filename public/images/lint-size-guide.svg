@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="1500" viewBox="0 0 1200 1500">
+  <rect width="1200" height="1500" fill="#f7f2ea"/>
+  <rect x="48" y="48" width="1104" height="1404" rx="26" fill="#fbf8f3" stroke="#ddc9b8" stroke-width="3"/>
+  <text x="100" y="160" fill="#b21312" font-family="Georgia,serif" font-size="54" letter-spacing="7">LINT</text>
+  <text x="100" y="255" fill="#292322" font-family="Georgia,serif" font-size="58">Find your fit</text>
+  <text x="100" y="310" fill="#81766e" font-family="Arial,sans-serif" font-size="24">Body measurements · centimetres</text>
+  <line x1="100" y1="360" x2="1100" y2="360" stroke="#b21312" stroke-width="3"/>
+  <g fill="#b21312" font-family="Arial,sans-serif" font-size="23" font-weight="700">
+    <text x="112" y="425">SIZE</text><text x="310" y="425">BUST</text><text x="514" y="425">WAIST</text><text x="730" y="425">HIP</text><text x="915" y="425">USUAL FIT</text>
+  </g>
+  <g font-family="Arial,sans-serif" font-size="28" fill="#292322">
+    <text x="112" y="510">XS</text><text x="310" y="510">80–84</text><text x="514" y="510">62–66</text><text x="730" y="510">88–92</text><text x="915" y="510">Petite</text>
+    <text x="112" y="620">S</text><text x="310" y="620">85–89</text><text x="514" y="620">67–71</text><text x="730" y="620">93–97</text><text x="915" y="620">Regular</text>
+    <text x="112" y="730">M</text><text x="310" y="730">90–94</text><text x="514" y="730">72–76</text><text x="730" y="730">98–102</text><text x="915" y="730">Regular</text>
+    <text x="112" y="840">L</text><text x="310" y="840">95–101</text><text x="514" y="840">77–83</text><text x="730" y="840">103–109</text><text x="915" y="840">Relaxed</text>
+    <text x="112" y="950">XL</text><text x="310" y="950">102–108</text><text x="514" y="950">84–90</text><text x="730" y="950">110–116</text><text x="915" y="950">Relaxed</text>
+  </g>
+  <g stroke="#ddc9b8" stroke-width="2"><line x1="100" y1="455" x2="1100" y2="455"/><line x1="100" y1="550" x2="1100" y2="550"/><line x1="100" y1="660" x2="1100" y2="660"/><line x1="100" y1="770" x2="1100" y2="770"/><line x1="100" y1="880" x2="1100" y2="880"/><line x1="100" y1="990" x2="1100" y2="990"/></g>
+  <text x="100" y="1120" fill="#b21312" font-family="Georgia,serif" font-size="34" font-style="italic">A little room to move, always.</text>
+  <text x="100" y="1190" fill="#81766e" font-family="Arial,sans-serif" font-size="22">Measure around the fullest part of your bust and hips.</text>
+  <text x="100" y="1230" fill="#81766e" font-family="Arial,sans-serif" font-size="22">If between sizes, choose the fit that feels most like you.</text>
+  <text x="100" y="1370" fill="#292322" font-family="Arial,sans-serif" font-size="20" letter-spacing="4">COMFORT. STYLE. YOU.</text>
+</svg>
